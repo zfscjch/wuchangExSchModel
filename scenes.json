@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "defaultScene": "mingyuan",
+  "scenes": [
+    {
+      "id": "mingyuan",
+      "index": "01",
+      "status": "available",
+      "statusLabel": "可漫游",
+      "name": "明远楼",
+      "navLabel": "明远楼",
+      "englishName": "Mingyuan Pavilion",
+      "eyebrow": "重檐叠翠 · 文脉常新",
+      "lead": "重檐承古意，一庭纳新声。",
+      "summary": "朱柱回廊托起两层飞檐，灰瓦与白石相映成趣。沿中轴拾级而上，在光影流转间细读明远楼的营造之美。",
+      "location": "湖北省武昌实验中学",
+      "coordinate": "校园中轴",
+      "yearLabel": "数字复原 · 2026",
+      "module": "/static/js/scenes/mingyuan/index.js",
+      "asset": "/static/assets/reference-mingyuan.webp",
+      "defaultView": "courtyard",
+      "timeOfDay": "afternoon",
+      "tags": ["重檐歇山", "朱柱回廊", "格扇花窗", "丹墀御路"],
+      "views": [
+        {
+          "id": "courtyard",
+          "label": "庭院全景",
+          "eyebrow": "COURTYARD / 01",
+          "caption": "一庭开阔，重檐入画",
+          "position": [25.0, 12.6, 34.0],
+          "target": [0.0, 6.9, 3.2],
+          "fov": 35
+        },
+        {
+          "id": "stairs",
+          "label": "丹墀仰望",
+          "eyebrow": "THE AXIS / 02",
+          "caption": "沿中轴，仰望飞檐",
+          "position": [0.0, 4.8, 37.0],
+          "target": [0.0, 7.0, 2.0],
+          "fov": 42
+        },
+        {
+          "id": "corridor",
+          "label": "游廊近观",
+          "eyebrow": "THE VERANDA / 03",
+          "caption": "木色深处，窗影成诗",
+          "position": [17.2, 6.2, 22.0],
+          "target": [1.8, 7.9, 0.9],
+          "fov": 36
+        },
+        {
+          "id": "overlook",
+          "label": "云台俯瞰",
+          "eyebrow": "OVERLOOK / 04",
+          "caption": "飞檐层叠，庭院有序",
+          "position": [-23.5, 23.5, 27.0],
+          "target": [0.0, 6.5, 0.0],
+          "fov": 36
+        }
+      ],
+      "highlights": [
+        {
+          "id": "eaves",
+          "index": "01",
+          "kicker": "屋宇之韵",
+          "title": "重檐飞檐",
+          "summary": "上下两重屋檐层叠舒展，翼角向上挑起，压住木构的厚重，也把天光引入檐下。",
+          "detail": "模型以深青灰瓦面、弧形坡顶和翘起的翼角，概括参考影像中最醒目的重檐轮廓。走近看，檐口之下还有成排椽头、瓦当与层叠的斗拱。",
+          "view": "overlook"
+        },
+        {
+          "id": "lattice",
+          "index": "02",
+          "kicker": "木作之精",
+          "title": "格扇花窗",
+          "summary": "明间之上，回纹格心次第铺开；木色沉淀在纸窗的柔光里，入夜后化作整座楼最温暖的轮廓。",
+          "detail": "二层立面以木构格扇窗为中心，窗棂、边框与檐下挂落均以程序化木纹和镂空纹样表现。暖光亮起时，格心与深色木框形成细腻的明暗对比。",
+          "view": "corridor"
+        },
+        {
+          "id": "veranda",
+          "index": "03",
+          "kicker": "构架之美",
+          "title": "朱柱回廊",
+          "summary": "一圈丹漆木柱撑起檐廊，梁枋、雀替与斗拱层层相承，从不同角度都能读出木构的秩序。",
+          "detail": "柱列沿正面与两翼围合，柱头承托额枋与斗拱。回廊的进深让立面不止是一张平面：斜阳投下柱影，人也可以沿着柱间慢慢绕行。",
+          "view": "corridor"
+        },
+        {
+          "id": "stairs",
+          "index": "04",
+          "kicker": "礼序之始",
+          "title": "丹墀御路",
+          "summary": "石阶自庭院拾级而上，中央御路将莲与水纹刻入石面，白石栏板左右夹道，收束出通向明远楼的中轴。",
+          "detail": "台基、踏跺、望柱与栏板组成入口的仪式感。中央斜向的浮雕御路在模型中由手绘纹样生成贴图，莲叶、水波与飞鸟共同构成“明远”的清朗意象。",
+          "view": "stairs"
+        }
+      ],
+      "facts": [
+        { "label": "形制", "value": "重檐歇山" },
+        { "label": "材质", "value": "木构 · 青瓦 · 白石" },
+        { "label": "印象", "value": "朱柱 · 花窗 · 飞檐" }
+      ],
+      "archive": {
+        "kicker": "营造手记",
+        "title": "一檐一柱，重见明远",
+        "paragraphs": [
+          "明远楼是湖北省武昌实验中学校园中极具辨识度的一处人文景观。本场景依据项目提供的多张参考影像，提炼出重檐屋顶、二层格扇、围合柱廊、石台基与中央御路等外观特征，再以程序化几何重新搭建。",
+          "三维模型不是测绘成果：它希望先把建筑的“神”立起来——飞檐向上舒展，木构向内收拢，石阶向前铺开。比例、纹样与局部陈设均经过艺术化概括，适合作为校园数字导览与后续场景扩展的起点。"
+        ],
+        "notes": [
+          "世界空间按米制尺度建模，坐北朝南，正面入口朝向 +Z。",
+          "支持庭院全景、丹墀仰望、游廊近观与云台俯瞰四个预设机位。",
+          "四时天光、自动巡游与建筑节点可独立驱动，便于复用到其他校园场景。"
+        ],
+        "referenceCaption": "参考影像 · 明远楼正面与丹墀",
+        "credit": "场景参考图由项目提供；建筑为示意性数字复原，非测绘模型。"
+      }
+    },
+    {
+      "id": "teaching-building",
+      "index": "02",
+      "status": "planned",
+      "statusLabel": "待接入",
+      "name": "教学楼",
+      "navLabel": "教学楼",
+      "englishName": "Academic Hall",
+      "eyebrow": "书香连廊 · 待启",
+      "lead": "下一处校园记忆，正在搭建。",
+      "summary": "已为教学楼场景预留同一套模块注册、机位切换与热点接口。接入独立场景模块后，将自动出现在场景导航中。",
+      "plannedNote": "教学楼场景已预留模块接口，敬请期待。"
+    },
+    {
+      "id": "sports-ground",
+      "index": "03",
+      "status": "planned",
+      "statusLabel": "待接入",
+      "name": "操场",
+      "navLabel": "操场",
+      "englishName": "Sports Ground",
+      "eyebrow": "绿茵晨风 · 待启",
+      "lead": "奔跑与欢呼，将在这里回响。",
+      "summary": "操场场景将复用公共天光系统与镜头引擎，并可通过同一注册表与明远楼、教学楼场景平滑切换。",
+      "plannedNote": "操场场景已预留模块接口，敬请期待。"
+    }
+  ]
+}

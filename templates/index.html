@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1715">
+  <meta name="description" content="湖北省武昌实验中学数字校园 · 明远楼三维漫游。在光影与飞檐之间，重见校园的营造之美。">
+  <title>{{ initial_scene.name }} · 数字校园｜湖北省武昌实验中学</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c1b19'/%3E%3Cpath d='M12 37h40M17 37l15-22 15 22M23 37v15M41 37v15M30 37v15M34 37v15' fill='none' stroke='%23d8b376' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "{{ url_for('static', filename='vendor/three/three.module.js') }}",
+        "three/addons/": "{{ url_for('static', filename='vendor/three/addons/') }}"
+      }
+    }
+  </script>
+  <script id="scene-bootstrap" type="application/json">{{ bootstrap|tojson }}</script>
+</head>
+<body class="is-booting">
+  <a class="skip-link" href="#scene-title">跳到导览内容</a>
+
+  <div id="app" class="app">
+    <canvas id="scene-canvas" class="scene-canvas" role="img" aria-label="明远楼三维场景：重檐飞檐、朱柱回廊、格扇花窗与白石丹墀。可使用鼠标拖拽旋转、滚轮缩放。"></canvas>
+    <div class="scene-wash" aria-hidden="true"></div>
+    <div class="scene-vignette" aria-hidden="true"></div>
+    <div class="scene-grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="湖北省武昌实验中学数字校园首页">
+        <span class="brand__seal" aria-hidden="true">实</span>
+        <span class="brand__text">
+          <strong>湖北省武昌实验中学</strong>
+          <small>数字校园 <i>/</i> DIGITAL CAMPUS</small>
+        </span>
+      </a>
+
+      <nav class="scene-tabs" id="scene-tabs" aria-label="校园场景"></nav>
+
+      <button class="archive-open" id="open-archive" type="button" aria-haspopup="dialog">
+        <span>楼宇档案</span>
+        <span class="archive-open__icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </header>
+
+    <main class="interface">
+      <section class="hero" aria-labelledby="scene-title">
+        <p class="hero__eyebrow">
+          <span class="hero__eyebrow-line" aria-hidden="true"></span>
+          <span id="hero-eyebrow">重檐叠翠 · 文脉常新</span>
+        </p>
+        <h1 class="hero__title" id="scene-title">
+          <span class="hero__title-cn" id="hero-title">明远楼</span>
+          <span class="hero__title-en" id="hero-english">MINGYUAN PAVILION</span>
+          <span class="hero__seal" aria-hidden="true">明<br>远</span>
+        </h1>
+        <p class="hero__lead" id="hero-lead">重檐承古意，一庭纳新声。</p>
+        <p class="hero__desc" id="hero-desc"></p>
+        <ul class="hero__tags" id="hero-tags" aria-label="建筑特征"></ul>
+        <div class="hero__meta">
+          <span class="hero__meta-item">
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 14s4.3-4.1 4.3-8A4.3 4.3 0 0 0 3.7 6c0 3.9 4.3 8 4.3 8Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span id="hero-location">湖北省武昌实验中学</span>
+          </span>
+          <span class="hero__meta-sep" aria-hidden="true"></span>
+          <span id="hero-meta">01 / 03 校园场景</span>
+        </div>
+      </section>
+
+      <aside class="control-hint" aria-hidden="true">
+        <span>探索方式</span>
+        <p>拖拽旋转 <i></i> 滚轮缩放 <i></i> 点击光点</p>
+      </aside>
+
+      <aside class="time-rail" aria-label="天光与显示">
+        <span class="time-rail__label" aria-hidden="true">天光</span>
+        <div class="time-buttons" id="time-buttons" role="group" aria-label="选择天光氛围"></div>
+        <span class="time-rail__rule" aria-hidden="true"></span>
+        <button class="rail-button" id="fullscreen-toggle" type="button" aria-label="进入全屏" title="全屏">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </aside>
+
+      <footer class="stage-dock" aria-label="镜头视角控制">
+        <div class="stage-dock__caption">
+          <small id="view-eyebrow">COURTYARD / 01</small>
+          <strong id="view-caption">斜阳入庭，重檐入画</strong>
+        </div>
+        <div class="view-presets" id="view-presets" role="group" aria-label="预设镜头"></div>
+        <button class="tour-toggle" id="tour-toggle" type="button" aria-pressed="false">
+          <span class="tour-toggle__icon" aria-hidden="true">
+            <svg class="icon-play" viewBox="0 0 20 20" width="16" height="16"><path d="M7 4.6 15 10l-8 5.4V4.6Z" fill="currentColor"/></svg>
+            <svg class="icon-stop" viewBox="0 0 20 20" width="16" height="16"><rect x="5.4" y="5.4" width="9.2" height="9.2" rx="1.2" fill="currentColor"/></svg>
+          </span>
+          <span id="tour-label">自动巡游</span>
+        </button>
+      </footer>
+
+      <aside class="discovery" id="discovery" aria-labelledby="discovery-title" hidden>
+        <button class="discovery__close" id="discovery-close" type="button" aria-label="关闭建筑细节">
+          <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <p class="discovery__kicker">
+          <span id="discovery-index">01</span>
+          <i aria-hidden="true"></i>
+          <span id="discovery-kicker">屋宇之韵</span>
+        </p>
+        <h2 id="discovery-title">重檐飞檐</h2>
+        <p class="discovery__summary" id="discovery-summary"></p>
+        <p class="discovery__detail" id="discovery-detail"></p>
+        <button class="discovery__view" id="discovery-view" type="button">
+          <span>切换至相近视角</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </aside>
+    </main>
+
+    <div class="hotspot-layer" id="hotspot-layer" aria-label="建筑观察点"></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="archive-dialog" id="archive-dialog" aria-labelledby="archive-title">
+      <button class="archive-close" id="archive-close" type="button" aria-label="关闭楼宇档案">
+        <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="archive-panel">
+        <div class="archive-copy">
+          <p class="overline overline--gold" id="archive-kicker">营造手记</p>
+          <h2 id="archive-title">一檐一柱，重见明远</h2>
+          <div class="archive-paragraphs" id="archive-paragraphs"></div>
+          <ul class="archive-notes" id="archive-notes"></ul>
+          <dl class="archive-facts" id="archive-facts"></dl>
+          <p class="archive-credit" id="archive-credit"></p>
+        </div>
+        <figure class="archive-figure">
+          <div class="archive-figure__mat">
+            <img id="archive-image" src="{{ url_for('static', filename='assets/reference-mingyuan.webp') }}" alt="明远楼正面与中央石阶的参考影像" loading="lazy">
+            <span class="archive-figure__corner archive-figure__corner--tl" aria-hidden="true"></span>
+            <span class="archive-figure__corner archive-figure__corner--br" aria-hidden="true"></span>
+          </div>
+          <figcaption id="archive-caption">参考影像 · 明远楼正面与丹墀</figcaption>
+          <span class="archive-figure__stamp" aria-hidden="true">明<br>远</span>
+        </figure>
+      </div>
+    </dialog>
+
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <div class="loading__backdrop" aria-hidden="true"></div>
+      <div class="loading__content">
+        <div class="loading__seal" aria-hidden="true"><span>实</span></div>
+        <p class="loading__overline">湖北省武昌实验中学 <i></i> 数字校园</p>
+        <h2 class="loading__title">正在点亮<span id="loading-scene">明远楼</span></h2>
+        <div class="loading__track" aria-hidden="true"><span id="loading-bar"></span></div>
+        <p class="loading__status" id="loading-status">铺展庭院与天光…</p>
+        <p class="loading__error" id="loading-error" hidden></p>
+        <button class="loading__retry" id="loading-retry" type="button" hidden>重新加载</button>
+      </div>
+      <p class="loading__footer">MINGYUAN PAVILION <i>·</i> A DIGITAL CAMPUS EXPERIENCE</p>
+    </div>
+
+    <noscript>
+      <div class="noscript">请启用 JavaScript 以进入明远楼三维漫游。</div>
+    </noscript>
+  </div>
+
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
